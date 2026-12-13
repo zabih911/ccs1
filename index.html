@@ -267,7 +267,7 @@
     function profileSubmit(event){
       event.preventDefault();if(!validateProfile())return;
       state.profile={fullName:document.getElementById("fullName").value.trim(),fatherName:document.getElementById("fatherName").value.trim(),cnic:document.getElementById("cnic").value.trim(),dob:document.getElementById("dob").value,gender:document.getElementById("gender").value,domicileDistrict:document.getElementById("domicileDistrict").value.trim(),domicileProvince:document.getElementById("domicileProvince").value.trim(),photo:photoDraft};
-      if(saveState()){updateChip();document.getElementById("emptyProfileHint").hidden=true;document.getElementById("profileSaved").textContent="Profile saved";showToast("Profile saved");}
+      if(saveState()){render();document.getElementById("emptyProfileHint").hidden=true;document.getElementById("profileSaved").textContent="Profile saved";showToast("Profile saved");}
     }
     function trapFocus(event){
       if(backdrop.hidden||event.key!=="Tab")return;const focusables=Array.from(dialog.querySelectorAll('button:not([disabled]):not([hidden]),input:not([disabled]):not([hidden]),select:not([disabled]):not([hidden]),[tabindex]:not([tabindex="-1"])')).filter(function(el){return el.offsetParent!==null;});if(!focusables.length)return;const first=focusables[0],last=focusables[focusables.length-1];if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
